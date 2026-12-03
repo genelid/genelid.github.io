@@ -19,13 +19,16 @@
 </head>
 <body>
   <div class="controls">
-    <label>Cell Size: <input type="range" id="size" min="12" max="48" value="24"> <span id="sizeVal">24px</span></label>
+    <label>Cell Size: <input type="range" id="size" min="12" max="48" value="48"> <span id="sizeVal">48px</span></label>
     <label><input type="checkbox" id="lines" checked> Show Grid Lines</label>
   </div>
-  <textarea id="input" placeholder="Paste your text here...">+-----+
-| GRID|
-| TEST|
-+-----+</textarea>
+  <textarea id="input" placeholder="Paste your text here...">....#..
+.......
+#......
+.......
+......#
+.......
+..#....</textarea>
   <div id="grid" class="grid-container show-lines"></div>
 
   <script>
