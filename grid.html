@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Square-Cell Monospace Grid Renderer</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 20px; background: #18181b; color: #f4f4f5; }
+  .controls { display: flex; gap: 16px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+  textarea { width: 100%; height: 110px; font-family: monospace; background: #27272a; color: #fff; border: 1px solid #3f3f46; padding: 8px; box-sizing: border-box; margin-bottom: 16px; border-radius: 6px; }
+  .grid-container { overflow: auto; border: 1px solid #3f3f46; background: #09090b; padding: 12px; border-radius: 6px; }
+  .row { display: flex; }
+  .cell {
+    display: flex; align-items: center; justify-content: center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    box-sizing: border-box; flex-shrink: 0; user-select: text;
+  }
+  .show-lines .cell { border: 1px solid #27272a; }
+</style>
+</head>
+<body>
+  <div class="controls">
+    <label>Cell Size: <input type="range" id="size" min="12" max="48" value="24"> <span id="sizeVal">24px</span></label>
+    <label><input type="checkbox" id="lines" checked> Show Grid Lines</label>
+  </div>
+  <textarea id="input" placeholder="Paste your text here...">+-----+
+
+| GRID|
+| TEST|
++-----+</textarea>
+  <div id="grid" class="grid-container show-lines"></div>
+
+  <script>
+    const input = document.getElementById('input');
+    const grid = document.getElementById('grid');
+    const sizeSlider = document.getElementById('size');
+    const sizeVal = document.getElementById('sizeVal');
+    const linesCheck = document.getElementById('lines');
+
+    function render() {
+      const size = sizeSlider.value;
+      sizeVal.textContent = size + 'px';
+      grid.className = 'grid-container' + (linesCheck.checked ? ' show-lines' : '');
+      grid.innerHTML = '';
+
+      const lines = input.value.split('\n');
+      const maxCols = Math.max(...lines.map(l => [...l].length), 1);
+
+      lines.forEach(line => {
+        const row = document.createElement('div');
+        row.className = 'row';
+        const chars = [...line];
+        for (let i = 0; i < maxCols; i++) {
+          const cell = document.createElement('div');
+          cell.className = 'cell';
+          cell.style.width = size + 'px';
+          cell.style.height = size + 'px';
+          cell.style.fontSize = Math.floor(size * 0.65) + 'px';
+          cell.textContent = chars[i] || '';
+          row.appendChild(cell);
+        }
+        grid.appendChild(row);
+      });
+    }
+
+    input.addEventListener('input', render);
+    sizeSlider.addEventListener('input', render);
+    linesCheck.addEventListener('change', render);
+    render();
+  </script>
+</body>
+</html>
